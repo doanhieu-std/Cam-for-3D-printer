@@ -1,0 +1,29 @@
+# ============================================
+# FILE CẤU HÌNH CHUNG - sửa các giá trị ở đây
+# không cần sửa trong code
+# ============================================
+
+# ----- Cấu hình Camera -----
+camera_index: 0          # 0 = webcam mặc định. Nếu không mở được, thử 1, 2...
+capture_interval: 5      # Số giây giữa mỗi lần chụp ảnh để kiểm tra khi chạy real-time
+
+# ----- Cấu hình Roboflow (điền vào sau khi lấy từ tài khoản Roboflow của bạn) -----
+roboflow_api_key: "17umOKxSnG5ZMwOwkiLk"
+roboflow_workspace: "hieu-doan-minh"     # ví dụ: "sylucauc"
+roboflow_project: "3d-printing-flaws-p9pry"          # ví dụ: "3d-printing-failure-detection"
+roboflow_version: 1                            # số phiên bản dataset, xem trên trang Roboflow
+
+# ----- Cấu hình Training -----
+train_epochs: 50          # số vòng lặp huấn luyện, càng nhiều càng lâu nhưng có thể chính xác hơn
+train_imgsz: 640           # kích thước ảnh đưa vào model
+base_model: "yolov8n.pt"   # model gốc: n=nano(nhanh, nhẹ), s=small, m=medium (train lâu hơn)
+
+# ----- Cấu hình Phát hiện (Detection) -----
+confidence_threshold: 0.5  # độ tin cậy tối thiểu để coi là phát hiện lỗi (0.0 - 1.0)
+detection_class_name: "spaghetti"  # tên lớp cần cảnh báo, phải khớp với tên lớp trong dataset
+voting_window: 5            # số frame gần nhất để xét
+voting_required: 3           # cần ít nhất bao nhiêu frame trong voting_window phát hiện lỗi mới báo
+
+# ----- Cấu hình Telegram (điền vào sau khi tạo bot, xem hướng dẫn trong telegram_alert.py) -----
+telegram_bot_token: "DIEN_BOT_TOKEN_CUA_BAN_VAO_DAY"
+telegram_chat_id: "DIEN_CHAT_ID_CUA_BAN_VAO_DAY"
